@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeManager - Manage Your Time Efficiently</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TimeManager</h1>
+            <p class="subtitle">Manage your time, boost your productivity</p>
+        </header>
+
+        <nav class="tab-navigation">
+            <button class="tab-button active" data-tab="timetable">
+                📅 @Timetable
+            </button>
+            <button class="tab-button" data-tab="tasks">
+                ✓ Tasks
+            </button>
+            <button class="tab-button" data-tab="reminders">
+                🔔 Reminders
+            </button>
+            <button class="tab-button" data-tab="study-ai">
+                🤖 @AI
+            </button>
+            <button class="tab-button" data-tab="analytics">
+                📊 Analytics
+            </button>
+        </nav>
+
+        <main class="tab-content">
+            <!-- Timetable Tab -->
+            <section class="tab-pane active" id="timetable">
+                <div class="timetable-header">
+                    <h2>Weekly Timetable</h2>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="week">Week</button>
+                        <button class="view-btn" data-view="day">Day</button>
+                    </div>
+                </div>
+                
+                <div class="timetable-container">
+                    <div class="time-slots">
+                        <div class="time-header">Time</div>
+                        <div class="day-header">Monday</div>
+                        <div class="day-header">Tuesday</div>
+                        <div class="day-header">Wednesday</div>
+                        <div class="day-header">Thursday</div>
+                        <div class="day-header">Friday</div>
+                        <div class="day-header">Saturday</div>
+                        <div class="day-header">Sunday</div>
+
+                        <div id="timetable-grid" class="timetable-grid">
+                            <!-- Grid will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="add-event-section">
+                    <h3>Add Event</h3>
+                    <form id="event-form" class="event-form">
+                        <input 
+                            type="text" 
+                            id="event-title" 
+                            placeholder="Event title" 
+                            required
+                        >
+                        <select id="event-day" required>
+                            <option value="">Select day</option>
+                            <option value="monday">Monday</option>
+                            <option value="tuesday">Tuesday</option>
+                            <option value="wednesday">Wednesday</option>
+                            <option value="thursday">Thursday</option>
+                            <option value="friday">Friday</option>
+                            <option value="saturday">Saturday</option>
+                            <option value="sunday">Sunday</option>
+                        </select>
+                        <input 
+                            type="time" 
+                            id="event-start" 
+                            required
+                        >
+                        <input 
+                            type="time" 
+                            id="event-end" 
+                            required
+                        >
+                        <select id="event-category">
+                            <option value="work">Work</option>
+                            <option value="study">Study</option>
+                            <option value="break">Break</option>
+                            <option value="personal">Personal</option>
+                        </select>
+                        <button type="submit" class="btn-primary">Add Event</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Tasks Tab -->
+            <section class="tab-pane" id="tasks">
+                <h2>Tasks</h2>
+                <p>Task management coming soon...</p>
+            </section>
+
+            <!-- Reminders Tab -->
+            <section class="tab-pane" id="reminders">
+                <div class="reminders-header">
+                    <h2>🔔 Event Reminders</h2>
+                    <p class="reminders-subtitle">Stay on top of your upcoming events</p>
+                </div>
+
+                <div class="reminders-container">
+                    <div class="reminders-filters">
+                        <button class="filter-btn active" data-filter="all">All Events</button>
+                        <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+                        <button class="filter-btn" data-filter="today">Today</button>
+                        <button class="filter-btn" data-filter="work">Work</button>
+                        <button class="filter-btn" data-filter="study">Study</button>
+                        <button class="filter-btn" data-filter="break">Break</button>
+                        <button class="filter-btn" data-filter="personal">Personal</button>
+                    </div>
+
+                    <div id="reminders-list" class="reminders-list">
+                        <div class="empty-state">
+                            <p>📭 No reminders yet. Add events in the Timetable to see them here!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reminder-settings">
+                    <h3>Reminder Settings</h3>
+                    <div class="settings-group">
+                        <label>
+                            <input type="checkbox" id="enable-notifications" checked>
+                            Enable notifications
+                        </label>
+                        <label>
+                            <input type="number" id="reminder-time" min="1" max="120" value="15">
+                            <span>minutes before event</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Study AI Tab -->
+            <section class="tab-pane" id="study-ai">
+                <div class="study-ai-header">
+                    <h2>🤖 Study AI Assistant</h2>
+                    <p class="study-ai-subtitle">Generate quizzes, get answers, and download study materials</p>
+                </div>
+
+                <div class="study-ai-container">
+                    <!-- AI Chat Section -->
+                    <div class="ai-section">
+                        <div class="ai-chat-header">
+                            <h3>Ask Questions or Request Help</h3>
+                        </div>
+                        <div id="ai-chat-box" class="ai-chat-box">
+                            <div class="ai-message ai-bot">
+                                <p>👋 Hi! I'm your Study AI Assistant. I can help you:</p>
+                                <ul style="margin: 10px 0; padding-left: 20px;">
+                                    <li>Generate quizzes on any topic</li>
+                                    <li>Answer your study questions</li>
+                                    <li>Create PDF study materials</li>
+                                    <li>Provide learning tips and strategies</li>
+                                </ul>
+                                <p>What would you like help with?</p>
+                            </div>
+                        </div>
+                        <form id="ai-chat-form" class="ai-chat-form">
+                            <input 
+                                type="text" 
+                                id="ai-input" 
+                                placeholder="Ask a question or request a quiz..." 
+                                required
+                            >
+                            <button type="submit" class="btn-primary">Send</button>
+                        </form>
+                    </div>
+
+                    <!-- Quiz Generation Section -->
+                    <div class="ai-section">
+                        <div class="quiz-header">
+                            <h3>📝 Quick Quiz Generator</h3>
+                        </div>
+                        <form id="quiz-form" class="quiz-form">
+                            <div class="form-group">
+                                <label for="quiz-subject">Subject/Topic:</label>
+                                <input 
+                                    type="text" 
+                                    id="quiz-subject" 
+                                    placeholder="e.g., Biology, Python Programming, History"
+                                    required
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="quiz-level">Difficulty Level:</label>
+                                <select id="quiz-level">
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate" selected>Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="quiz-questions">Number of Questions:</label>
+                                <input 
+                                    type="number" 
+                                    id="quiz-questions" 
+                                    min="1" 
+                                    max="20" 
+                                    value="5"
+                                >
+                            </div>
+                            <button type="submit" class="btn-primary btn-full">Generate Quiz</button>
+                        </form>
+
+                        <!-- Generated Quiz Display -->
+                        <div id="quiz-results" class="quiz-results" style="display: none;">
+                            <div class="quiz-content" id="quiz-content"></div>
+                            <div class="quiz-actions">
+                                <button id="download-quiz-btn" class="btn-primary">📄 Download as PDF</button>
+                                <button id="new-quiz-btn" class="btn-secondary">Generate Another Quiz</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Tab -->
+            <section class="tab-pane" id="analytics">
+                <h2>Analytics</h2>
+                <p>Time analytics coming soon...</p>
+            </section>
+        </main>
+    </div>
+
+    <!-- PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <script src="js/storage.js"></script>
+    <script src="js/timetable.js"></script>
+    <script src="js/reminders.js"></script>
+    <script src="js/ai-assistant.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
